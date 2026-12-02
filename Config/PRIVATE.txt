@@ -50,3 +50,18 @@
 
 # ---------- 音频 ----------
 # CONFIG_PACKAGE_kmod-sound-core is not set
+
+# ============================================================
+#  启用 ua2f-rs —— 包名是 uarf / luci-app-uarf
+#
+#  上游 GENERAL.txt 里写的是 CONFIG_PACKAGE_luci-app-ua2f-rs，
+#  但 NeolnaX/ua2f-rs 仓库里实际的包名是 uarf 和 luci-app-uarf，
+#  所以那一行被 make defconfig 丢掉了（检验 .config 里完全没有 ua2f-rs）。
+#  这里用正确名字重新打开。
+# ============================================================
+CONFIG_PACKAGE_uarf=y
+CONFIG_PACKAGE_luci-app-uarf=y
+
+# 主题：上游 workflow 传的是 WRT_THEME=vantag，
+# 但实际包名是 luci-theme-vantage，导致主题没装上（退回 bootstrap）。
+CONFIG_PACKAGE_luci-theme-vantage=y

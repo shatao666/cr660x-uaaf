@@ -29,6 +29,6 @@ CONFIG_PACKAGE_ppp-mod-pppoe=y
 CONFIG_PACKAGE_luci-proto-ppp=y
 
 # VLAN(802.1Q)
-# 校园网 PPPoE 常见「VLAN 绑定」（BRAS 报 error bind vid），
-# 没有这个模块就永远拨不上。
-CONFIG_PACKAGE_kmod-8021q=y
+# 注意：本源码树里**没有 kmod-8021q 这个包**（make defconfig 会直接丢掉这一行）。
+# 802.1Q 已编进内核，用 ip link add ... type vlan 即可，无需额外包。
+# 校园网 PPPoE 的「VLAN 绑定」（BRAS 报 error bind vid）靠它解决。
