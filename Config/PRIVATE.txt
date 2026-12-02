@@ -52,15 +52,30 @@
 # CONFIG_PACKAGE_kmod-sound-core is not set
 
 # ============================================================
-#  启用 ua2f-rs —— 包名是 uarf / luci-app-uarf
+#  UA 改写：ua2f-rs（uarf）在 mipsel 上编不了，改用经典 C 版 ua2f
 #
-#  上游 GENERAL.txt 里写的是 CONFIG_PACKAGE_luci-app-ua2f-rs，
-#  但 NeolnaX/ua2f-rs 仓库里实际的包名是 uarf 和 luci-app-uarf，
-#  所以那一行被 make defconfig 丢掉了（检验 .config 里完全没有 ua2f-rs）。
-#  这里用正确名字重新打开。
+#  ── 为什么关掉 uarf ──
+#  uarf（ua2f-rs）是 Rust + eBPF 实现，需要用 Rust 交叉编译到
+#  mipsel-unknown-linux-musl。但该目标是 Rust Tier 3，
+#  官方**不提供预编译标准库**，rustup target add 直接失败：
+#      error: toolchain 'stable-x86_64-unknown-linux-gnu' has no
+#             prebuilt artifacts available for target
+#             'mipsel-unknown-linux-musl'
+#  CR660x 的 MT7621 正是 mipsel_24kc，所以这条路走不通。
+#
+#  ── 改用 ua2f ──
+#  ua2f 是同一功能的 C 实现（libnetfilter_queue + NFQUEUE），
+#  mipsel 可用，体积小、内存占用低，同样带 LuCI 页面。
+#  包名：ua2f / luci-app-ua2f
 # ============================================================
-CONFIG_PACKAGE_uarf=y
-CONFIG_PACKAGE_luci-app-uarf=y
+# CONFIG_PACKAGE_uarf is not set
+# CONFIG_PACKAGE_luci-app-uarf is not set
+
+CONFIG_PACKAGE_ua2f=y
+CONFIG_PACKAGE_luci-app-ua2f=y
+CONFIG_PACKAGE_libnetfilter-queue=y
+CONFIG_PACKAGE_kmod-nfnetlink-queue=y
+CONFIG_PACKAGE_kmod-nft-queue=y
 
 # 主题：上游 workflow 传的是 WRT_THEME=vantag，
 # 但实际包名是 luci-theme-vantage，导致主题没装上（退回 bootstrap）。
