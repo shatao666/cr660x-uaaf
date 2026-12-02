@@ -1,0 +1,52 @@
+# ============================================================
+#  PRIVATE.txt —— 覆盖整个仓库所有平台的构建
+#
+#  加载顺序（WRT-CORE.yml）：
+#     1) cat Config/<WRT_CONFIG>.txt Config/GENERAL.txt >> .config
+#     2) Scripts/Settings.sh  → 会把本文件追加到 .config 末尾
+#     3) make defconfig
+#
+#  所以这里是**唯一**能覆盖 GENERAL.txt 的地方。
+#
+#  ── 用途 ──
+#  GENERAL.txt 是给高端机（x86 / IPQ / MT798x）写的公共包集，
+#  里面有大量 USB 网卡、SATA、SMB、音频相关的包。
+#  CR660x 是 MT7621 + 256MB RAM + 128MB NAND，没有 USB、没有 SATA，
+#  这些包只会把固件撑大、编译变慢，还可能超出 rootfs 分区。
+#
+#  ⚠ 注意：本文件对所有平台生效。
+#    如果你以后还要编 MEDIATEK / X86，请在对应构建前把这段注释掉。
+# ============================================================
+
+# ---------- 共享 / 文件系统（用不到） ----------
+# CONFIG_PACKAGE_kmod-fs-ksmbd is not set
+# CONFIG_PACKAGE_kmod-fs-btrfs is not set
+
+# ---------- SATA / NVMe（CR660x 没有这些接口） ----------
+# CONFIG_PACKAGE_kmod-ata-ahci is not set
+# CONFIG_PACKAGE_kmod-ata-core is not set
+# CONFIG_PACKAGE_nvme-cli is not set
+# CONFIG_PACKAGE_smartmontools is not set
+# CONFIG_PACKAGE_smartmontools-drive is not set
+
+# ---------- USB 网卡（CR660x 没有 USB 口） ----------
+# CONFIG_PACKAGE_kmod-usb-net is not set
+# CONFIG_PACKAGE_kmod-usb-net-asix is not set
+# CONFIG_PACKAGE_kmod-usb-net-asix-ax88179 is not set
+# CONFIG_PACKAGE_kmod-usb-net-cdc-eem is not set
+# CONFIG_PACKAGE_kmod-usb-net-cdc-ether is not set
+# CONFIG_PACKAGE_kmod-usb-net-cdc-mbim is not set
+# CONFIG_PACKAGE_kmod-usb-net-cdc-ncm is not set
+# CONFIG_PACKAGE_kmod-usb-net-cdc-subset is not set
+# CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm is not set
+# CONFIG_PACKAGE_kmod-usb-net-ipheth is not set
+# CONFIG_PACKAGE_kmod-usb-net-rndis is not set
+# CONFIG_PACKAGE_kmod-usb-net-rtl8150 is not set
+# CONFIG_PACKAGE_kmod-usb-net-rtl8152 is not set
+# CONFIG_PACKAGE_kmod-usb-net-sierrawireless is not set
+# CONFIG_PACKAGE_kmod-usb-storage is not set
+# CONFIG_PACKAGE_kmod-usb-storage-extras is not set
+# CONFIG_PACKAGE_kmod-usb-storage-uas is not set
+
+# ---------- 音频 ----------
+# CONFIG_PACKAGE_kmod-sound-core is not set
